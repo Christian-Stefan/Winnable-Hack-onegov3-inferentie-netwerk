@@ -19,22 +19,22 @@ slot_seconds: 900
 #   onderzoek    a shared research facility outside the federation
 #   commercieel  a commercial provider
 data_classes:
-  - id: openbaar
+  - id: openbaar # (public)
     label: Openbaar
     description: Openbare informatie, bijvoorbeeld gepubliceerde stukken of publieksinformatie.
     allowed_relations: [eigen, federatie, onderzoek, commercieel]
     commercial_requires: [eu_jurisdiction, zdr]
-  - id: intern
+  - id: intern # (internal)
     label: Intern
     description: Niet-openbare werkinformatie zonder persoonsgegevens of bijzondere gevoeligheid.
-    allowed_relations: [eigen, federatie, onderzoek, commercieel]
+    allowed_relations: [eigen, federatie, onderzoek, commercieel] # their-own; # federation; # research; #
     commercial_requires: [eu_jurisdiction, zdr, no_training]
-  - id: vertrouwelijk
+  - id: vertrouwelijk # confidential 
     label: Vertrouwelijk
     description: Persoonsgegevens of vertrouwelijke dossiers. Alleen binnen de federatie van overheden.
     allowed_relations: [eigen, federatie]
     commercial_requires: []
-  - id: bijzonder
+  - id: bijzonder # special (never leaves the org)
     label: Bijzonder
     description: >-
       Gegevens die de eigen kolom nooit verlaten, bijvoorbeeld gegevens onder fiscale geheimhouding of
@@ -101,7 +101,7 @@ coordination:
     seconds: 30
     ratio: 0.20
   receiving_protection:
-    max_utilisation: 0.85
+    max_utilisation: 0.95
   switching_toll:
     fixed_s: 5
     runtime_fraction: 0.10
