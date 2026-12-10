@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from broker2 import Broker2Service
 from ig_datastore import get_ig_store
+from explainer import explain_decision, is_configured as greenpt_ready
 from inferentienet.cost_tool import allocate_batch
 from inferentienet.httpjson import JSONHandler, request_json
 from inferentienet.model import World, load_world
@@ -495,6 +496,17 @@ def make_server(service: Broker1Service, host: str = "127.0.0.1", port: int = 83
                 return 200, {"simulated": True, "sites": service.broker2.external_status(service.hour)}, {}
             if method == "POST" and path == "/external/v1/chat/completions":
                 return service.broker2.handle_external_completion(body, headers, hour=service.hour)
+            if method == "POST" and path == "/broker/explain":
+             target = body.get("decision") if isinstance(body, dict) else None
+             if not target:
+                 if service.decisions:
+                     target = service.decisions[-1]
+                 elif service.blocked_at_intake:
+                     target = service.blocked_at_intake[-1]
+                 else:
+                     return 400, _err("Run any scenario first so there is a decision to explain."), {}
+             code, resp = explain_decision(target)
+             return code, resp, {}
             if method == "GET" and path.startswith("/ig/db/"):
              org = path.split("/ig/db/", 1)[1].strip("/")
              return 200, {"org": org, "records": get_ig_store().get_records(org)}, {}

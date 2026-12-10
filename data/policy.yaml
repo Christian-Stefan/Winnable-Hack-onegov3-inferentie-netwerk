@@ -14,7 +14,7 @@ version: "0.1"
 # Capacity is planned and settled in blocks of this many seconds (15 minutes).
 # Interpretation: Discrete time-bucket size for capacity accounting, utilisation calculations, and settlement.
 # Tweak effect: Lowering makes capacity tracking finer-grained; raising smooths short demand spikes across a wider window.
-slot_seconds: 900
+slot_seconds: 60
 
 # Relations between the requesting organisation and a site:
 #   eigen        a site of the requesting organisation itself
@@ -104,20 +104,20 @@ tiers:
 #                             (<= 8000 tokens) match 'klein' first, while longer ones fall through to 'middel'.
 #   model_class               Required model capability tier ('embedding', 'klein', 'middel', 'groot'); filters out sites lacking this class.
 task_models:
-  - task: zoeken
-    model_class: embedding
-  - task: classificeren
-    model_class: klein
-  - task: samenvatten
+  - task: zoeken # search
+    model_class: embedding # smallest model
+  - task: classificeren # classification
+    model_class: klein # small
+  - task: samenvatten # summarize
     max_tokens_in_per_request: 8000
-    model_class: klein
-  - task: samenvatten
+    model_class: klein # small
+  - task: samenvatten 
     model_class: middel
-  - task: chat
+  - task: chat 
     model_class: middel
-  - task: vertalen
+  - task: vertalen # translate
     model_class: middel
-  - task: analyse
+  - task: analyse 
     model_class: groot
 
 # Coordination rules, after FAIR-Compute (arXiv 2607.28290): unmanaged federation can concentrate load
