@@ -12,7 +12,7 @@
 version: "0.1"
 
 scenarios:
-  - id: werkdag
+  - id: 
     name: Gewone werkdag
     description: >-
       Een doordeweekse dag. Kantoorpieken in de ochtend en vroege middag, batchwerk in de avond en nacht.
@@ -29,7 +29,7 @@ scenarios:
     overlays:
       - type: demand_multiplier
         org: uitvoering
-        tier: interactief
+        tier: interactiefwerkdag
         start: 8
         end: 20
         factor: 2.5
