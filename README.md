@@ -3,6 +3,8 @@
 **We share computing power, not data.**  
 A working control-plane and peer-to-peer execution prototype connecting four Dutch government Institution Gateways (**Gemeente**, **Provincie**, **Ministerie**, **Belastingdienst**) with **Broker 1** (intra-federation routing), **Broker 2** (external compliance gate for EU Commercial & Research compute), isolated **per-IG metadata ledgers**, and **GreenPT (EU)** audit explanations.
 
+https://github.com/user-attachments/assets/23595202-bdee-4b4d-986a-472e335bec1e
+
 ---
 
 ## 1. Quickstart (Run Locally in 2 Minutes)
