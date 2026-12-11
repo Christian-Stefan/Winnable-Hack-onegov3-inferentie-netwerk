@@ -38,7 +38,7 @@ Click any of the **7 preset scenarios**, drag any institution's **load slider**,
 ### How do the Brokers route work without ever seeing sensitive data?
 The network enforces a strict **Control-Plane / Data-Plane split**:
 
-![Federated & External Network Topology](media/Screenshot-2026-12-10-132625.png)
+![Federated & External Network Topology](media/Screenshot%2026-12-10%132625.png)
 
 1. **Local-First Check (Origin IG):** Before contacting any broker, the requesting Institution Gateway checks its own live capacity (`GET /federation/v1/status`). If it hosts the required model and stays below `85%` load, the job executes locally inside its own **Column** (`EUR 0.00`; brokers stay idle).
 2. **Metadata Request (`Q` — Blue):** When an institution overflows or lacks the required model, it strips the prompt locally and sends **metadata only** (`org`, `data_class`, `tier`, `task`, token counts) to `POST /broker/plan`. Broker 1 rejects any payload containing `prompt` or `messages` with `HTTP 400`.
@@ -75,7 +75,7 @@ When all eligible government peers are protected (`>= 85%` load), Broker 1 check
 #### 1. Isolated Per-IG Metadata Databases (Controller-Only Retention)
 Each Institution Gateway maintains its own append-only CSV ledger (`broker/ig_ledgers/<org>_actuals.csv`), accessible via the **`⛁`** badge on each Column:
 
-![IG Local Metadata Database Modal](a69b744f-7d13-4936-8328-fdcad4ffdb9d.jpg)
+![IG Local Metadata Database Modal](media/Screenshot%2026-12-10%132523.png)
 
 - **Origin-only recording (GDPR Art. 4(7), 5(2), 30):** Captures priority, job type, data class, outcome (`LOCAL`, `REROUTED_FEDERATION`, `REROUTED_EXTERNAL`, `BLOCKED_TO_COLUMN`), exact execution window (`from_time → till_time`), duration/GPU-seconds, EUR cost, and the rule applied — **exclusively for jobs originating from that institution**.
 - **Zero retention on executing peers (GDPR Art. 28):** When Belastingdienst processes a job for Gemeente, Gemeente's ledger records the transfer while Belastingdienst's database retains **0 records** for that guest job.
@@ -83,7 +83,7 @@ Each Institution Gateway maintains its own append-only CSV ledger (`broker/ig_le
 #### 2. Settlement Ledger & GreenPT (EU) Audit Explanations
 Every completed transfer updates the anonymized **Settlement Ledger** (EUR and tokens per route, supporting cost-price public-public cooperation under *Aanbestedingswet* Art. 2.24c). Clicking **`Explain Last (GreenPT EU)`** sends only content-free routing metadata to GreenPT's EU endpoint (`https://api.greenpt.ai/v1`) for an instant audit summary:
 
-![GreenPT EU Audit Explanation](67f7ec65-dbfa-47eb-8706-b06c69d8f90d.jpg)
+![GreenPT EU Audit Explanation](media/Screenshot%2026-12-10%132820.png)
 
 ---
 
