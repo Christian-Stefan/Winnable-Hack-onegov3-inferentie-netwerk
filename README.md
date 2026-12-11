@@ -38,7 +38,7 @@ Click any of the **7 preset scenarios**, drag any institution's **load slider**,
 ### How do the Brokers route work without ever seeing sensitive data?
 The network enforces a strict **Control-Plane / Data-Plane split**:
 
-![Federated & External Network Topology](media/Screenshot%2026-12-10%132625.png)
+![Federated & External Network Topology](media/Screenshot%202026-12-10%20132625.png)
 
 1. **Local-First Check (Origin IG):** Before contacting any broker, the requesting Institution Gateway checks its own live capacity (`GET /federation/v1/status`). If it hosts the required model and stays below `85%` load, the job executes locally inside its own **Column** (`EUR 0.00`; brokers stay idle).
 2. **Metadata Request (`Q` — Blue):** When an institution overflows or lacks the required model, it strips the prompt locally and sends **metadata only** (`org`, `data_class`, `tier`, `task`, token counts) to `POST /broker/plan`. Broker 1 rejects any payload containing `prompt` or `messages` with `HTTP 400`.
