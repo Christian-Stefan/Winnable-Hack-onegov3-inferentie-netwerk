@@ -75,7 +75,7 @@ When all eligible government peers are protected (`>= 85%` load), Broker 1 check
 #### 1. Isolated Per-IG Metadata Databases (Controller-Only Retention)
 Each Institution Gateway maintains its own append-only CSV ledger (`broker/ig_ledgers/<org>_actuals.csv`), accessible via the **`⛁`** badge on each Column:
 
-![IG Local Metadata Database Modal](media/Screenshot%202026-12-10%132523.png)
+![IG Local Metadata Database Modal](media/Screenshot%202026-12-10%20132523.png)
 
 - **Origin-only recording (GDPR Art. 4(7), 5(2), 30):** Captures priority, job type, data class, outcome (`LOCAL`, `REROUTED_FEDERATION`, `REROUTED_EXTERNAL`, `BLOCKED_TO_COLUMN`), exact execution window (`from_time → till_time`), duration/GPU-seconds, EUR cost, and the rule applied — **exclusively for jobs originating from that institution**.
 - **Zero retention on executing peers (GDPR Art. 28):** When Belastingdienst processes a job for Gemeente, Gemeente's ledger records the transfer while Belastingdienst's database retains **0 records** for that guest job.
@@ -83,13 +83,13 @@ Each Institution Gateway maintains its own append-only CSV ledger (`broker/ig_le
 #### 2. Settlement Ledger & GreenPT (EU) Audit Explanations
 Every completed transfer updates the anonymized **Settlement Ledger** (EUR and tokens per route, supporting cost-price public-public cooperation under *Aanbestedingswet* Art. 2.24c). Clicking **`Explain Last (GreenPT EU)`** sends only content-free routing metadata to GreenPT's EU endpoint (`https://api.greenpt.ai/v1`) for an instant audit summary:
 
-![GreenPT EU Audit Explanation](media/Screenshot%202026-12-10%132820.png)
+![GreenPT EU Audit Explanation](media/Screenshot%202026-12-10%20132820.png)
 
 ---
 
 ### Built-In Demo Scenarios
 
-![Run Scenarios & Manual Request Configuration](media/Screenshot%202026-12-10%182733.png)
+![Run Scenarios & Manual Request Configuration](media/Screenshot%202026-12-10%20182733.png)
 
 | # | Scenario | What It Demonstrates |
 |---|---|---|
